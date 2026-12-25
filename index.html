@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#651b25">
+  <meta name="description" content="Celebrate the wedding of Teja and Siva on February 25, 2027, in Salur.">
+  <title>Teja &amp; Siva — A Wedding Celebration</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23651b25'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-size='22' fill='%23ddc28c'%3E%E0%B0%93%E0%B0%82%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --maroon: #651b25;
+      --deep-maroon: #47121d;
+      --red: #8f2934;
+      --gold: #ba8b43;
+      --pale-gold: #ddc28c;
+      --cream: #fbf7ed;
+      --ink: #382820;
+      --muted: #826f5e;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-width: 320px; scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(245, 222, 171, .55), transparent 47%),
+        var(--cream);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    button, a { font: inherit; }
+    a { color: inherit; }
+
+    .page {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      overflow: hidden;
+      padding: 48px 20px;
+    }
+
+    .page::before,
+    .page::after {
+      position: absolute;
+      z-index: -1;
+      width: min(42vw, 520px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(186, 139, 67, .18);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .page::before { top: -260px; left: -220px; box-shadow: 0 0 0 20px rgba(186,139,67,.035), 0 0 0 42px rgba(186,139,67,.03); }
+    .page::after { right: -250px; bottom: -300px; box-shadow: 0 0 0 20px rgba(186,139,67,.035), 0 0 0 42px rgba(186,139,67,.03); }
+
+    .invitation {
+      position: relative;
+      width: min(100%, 790px);
+      padding: 14px;
+      background: linear-gradient(135deg, #d9bd7c, #f7edcf 21%, #b9883d 47%, #f5e5b5 71%, #b9883d);
+      box-shadow: 0 26px 75px rgba(75, 29, 25, .18), 0 5px 16px rgba(75, 29, 25, .1);
+      animation: arrive .9s ease-out both;
+    }
+
+    .invitation::before,
+    .invitation::after {
+      position: absolute;
+      z-index: 2;
+      width: 28px;
+      height: 28px;
+      border-color: var(--maroon);
+      border-style: solid;
+      content: "";
+      pointer-events: none;
+    }
+
+    .invitation::before { top: 23px; left: 23px; border-width: 1px 0 0 1px; }
+    .invitation::after { right: 23px; bottom: 23px; border-width: 0 1px 1px 0; }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: 45px 50px 39px;
+      border: 1px solid rgba(101, 27, 37, .68);
+      background:
+        radial-gradient(ellipse at 50% 4%, rgba(236, 214, 163, .48), transparent 33%),
+        linear-gradient(180deg, #fffdf7 0%, #fbf5e8 100%);
+      text-align: center;
+    }
+
+    .card::before {
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(186, 139, 67, .42);
+      content: "";
+      pointer-events: none;
+    }
+
+    .top-mark {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 9px;
+      place-items: center;
+      border: 1px solid rgba(186, 139, 67, .63);
+      border-radius: 50%;
+      color: var(--maroon);
+      background: rgba(255, 251, 239, .77);
+    }
+
+    .top-mark::before,
+    .top-mark::after {
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(186, 139, 67, .3);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .top-mark::after { inset: -5px; border-style: dotted; opacity: .85; }
+    .om { font-family: "Noto Serif Telugu", serif; font-size: 35px; line-height: 1; }
+
+    .eyebrow {
+      margin: 11px 0 17px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--maroon);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(60px, 10vw, 91px);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: .91;
+    }
+
+    h1 .amp {
+      display: block;
+      margin: 3px 0;
+      color: var(--gold);
+      font-size: .48em;
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .subtitle {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 22px;
+      font-style: italic;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      margin: 22px auto 19px;
+      color: var(--gold);
+    }
+
+    .ornament::before,
+    .ornament::after {
+      width: 72px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--pale-gold));
+      content: "";
+    }
+
+    .ornament::after { transform: rotate(180deg); }
+    .ornament span { font-size: 13px; }
+
+    .countdown-label {
+      margin: 0 0 14px;
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .countdown {
+      display: grid;
+      width: min(100%, 470px);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 0 auto;
+    }
+
+    .time-unit {
+      padding: 13px 6px 11px;
+      border: 1px solid rgba(186, 139, 67, .38);
+      background: rgba(255, 253, 247, .8);
+    }
+
+    .time-value {
+      display: block;
+      color: var(--maroon);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 36px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .time-label {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .details {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      margin: 26px auto 0;
+      color: var(--ink);
+    }
+
+    .detail { min-width: 0; }
+
+    .detail-title {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .detail-value {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .detail-sub {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .divider {
+      width: 1px;
+      height: 42px;
+      background: rgba(186, 139, 67, .5);
+    }
+
+    .venue-link { text-decoration-color: rgba(101, 27, 37, .35); text-underline-offset: 3px; }
+    .venue-link:hover { color: var(--red); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 24px auto 0;
+    }
+
+    .action {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 17px;
+      border: 1px solid var(--maroon);
+      color: white;
+      background: var(--maroon);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .045em;
+      text-decoration: none;
+      transition: background .2s, color .2s, transform .2s;
+    }
+
+    .action:hover { transform: translateY(-2px); background: var(--deep-maroon); }
+    .action.secondary { color: var(--maroon); background: transparent; }
+    .action.secondary:hover { color: white; background: var(--maroon); }
+    .action svg { width: 15px; height: 15px; }
+
+    .blessing {
+      margin: 23px 0 0;
+      color: var(--red);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 21px;
+      font-style: italic;
+    }
+
+    .telugu {
+      margin: 5px 0 0;
+      color: var(--gold);
+      font-family: "Noto Serif Telugu", serif;
+      font-size: 15px;
+    }
+
+    .footer {
+      margin: 16px 0 0;
+      color: #9a8874;
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .page { padding: 24px 13px; }
+      .invitation { padding: 9px; }
+      .card { padding: 34px 18px 27px; }
+      .card::before { inset: 6px; }
+      .invitation::before { top: 16px; left: 16px; }
+      .invitation::after { right: 16px; bottom: 16px; }
+      .top-mark { width: 68px; height: 68px; }
+      .eyebrow { font-size: 9px; letter-spacing: .2em; }
+      .subtitle { margin-top: 14px; font-size: 19px; }
+      .ornament { margin: 17px auto 15px; }
+      .countdown { gap: 6px; }
+      .time-unit { padding: 11px 3px 9px; }
+      .time-value { font-size: 30px; }
+      .time-label { font-size: 8px; letter-spacing: .1em; }
+      .details { gap: 14px; margin-top: 21px; }
+      .detail-value { font-size: 18px; }
+      .detail-sub { font-size: 10px; }
+      .actions { margin-top: 20px; }
+      .action { min-height: 38px; padding: 8px 12px; font-size: 10px; }
+      .blessing { margin-top: 19px; font-size: 19px; }
+    }
+
+    @media (max-width: 380px) {
+      .details { gap: 10px; }
+      .detail-value { font-size: 16px; }
+      .action { padding-inline: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <article class="invitation" aria-labelledby="couple-names">
+      <div class="card">
+        <div class="top-mark" aria-hidden="true"><span class="om">ఓం</span></div>
+        <p class="eyebrow">With the blessings of our families</p>
+        <h1 id="couple-names">Teja <span class="amp">&amp;</span> Siva</h1>
+        <p class="subtitle">invite you to celebrate the beginning of their forever</p>
+        <div class="ornament" aria-hidden="true"><span>✦</span></div>
+
+        <p class="countdown-label">The auspicious moment begins in</p>
+        <div class="countdown" role="timer" aria-label="Countdown to the wedding">
+          <div class="time-unit"><span class="time-value" id="days">000</span><span class="time-label">Days</span></div>
+          <div class="time-unit"><span class="time-value" id="hours">00</span><span class="time-label">Hours</span></div>
+          <div class="time-unit"><span class="time-value" id="minutes">00</span><span class="time-label">Minutes</span></div>
+          <div class="time-unit"><span class="time-value" id="seconds">00</span><span class="time-label">Seconds</span></div>
+        </div>
+
+        <div class="details">
+          <div class="detail">
+            <span class="detail-title">Muhurtham</span>
+            <span class="detail-value">12:05 AM</span>
+            <span class="detail-sub">Early hours of Thursday, 25 February</span>
+          </div>
+          <span class="divider" aria-hidden="true"></span>
+          <div class="detail">
+            <span class="detail-title">Wedding eve</span>
+            <span class="detail-value">24 February 2027</span>
+            <span class="detail-sub">Salur, Andhra Pradesh</span>
+          </div>
+        </div>
+
+        <div class="details" style="margin-top: 17px">
+          <div class="detail">
+            <span class="detail-title">Venue</span>
+            <a class="detail-value venue-link" href="https://maps.app.goo.gl/RdXCwfjGpBcPH3aS8" target="_blank" rel="noopener noreferrer">Arya Vysya Kalyana Mandapam</a>
+            <span class="detail-sub">Salur</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="action" id="calendar-button" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"></rect><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"></path><path d="m9.5 14 1.7 1.7 3.5-3.5"></path></svg>
+            Add to calendar
+          </button>
+          <a class="action secondary" href="https://maps.app.goo.gl/RdXCwfjGpBcPH3aS8" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>
+            Find the venue
+          </a>
+        </div>
+
+        <p class="blessing">A union blessed with love, laughter &amp; forever</p>
+        <p class="telugu" lang="te">శుభమస్తు</p>
+        <p class="footer">With love · Teja &amp; Siva</p>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    (() => {
+      const wedding = new Date("2027-02-25T00:05:00+05:30");
+      const fields = {
+        days: document.getElementById("days"),
+        hours: document.getElementById("hours"),
+        minutes: document.getElementById("minutes"),
+        seconds: document.getElementById("seconds")
+      };
+
+      function updateCountdown() {
+        const remaining = Math.max(0, wedding.getTime() - Date.now());
+        const days = Math.floor(remaining / 86400000);
+        const hours = Math.floor((remaining % 86400000) / 3600000);
+        const minutes = Math.floor((remaining % 3600000) / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+        fields.days.textContent = String(days).padStart(3, "0");
+        fields.hours.textContent = String(hours).padStart(2, "0");
+        fields.minutes.textContent = String(minutes).padStart(2, "0");
+        fields.seconds.textContent = String(seconds).padStart(2, "0");
+      }
+
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+
+      document.getElementById("calendar-button").addEventListener("click", () => {
+        const event = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Teja and Siva//Wedding//EN",
+          "BEGIN:VEVENT",
+          "UID:teja-siva-wedding-20270225@invitation",
+          "DTSTAMP:20261225T000000Z",
+          "DTSTART;TZID=Asia/Kolkata:20270225T000500",
+          "DTEND;TZID=Asia/Kolkata:20270225T010500",
+          "SUMMARY:Teja & Siva — Wedding Muhurtham",
+          "LOCATION:Arya Vysya Kalyana Mandapam\\, Salur",
+          "DESCRIPTION:Celebrate the wedding of Teja and Siva in Salur.",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+        const file = new Blob([event], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(file);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "teja-and-siva-wedding.ics";
+        document.body.append(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</body>
+</html>
